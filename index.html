@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>總桌遊網站｜遊戲大廳</title>
+<title>桌遊網站</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -101,9 +101,6 @@ a.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .art::before,.art::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.22)}
 .art::before{width:150px;height:150px;left:-45px;top:-70px}
 .art::after{width:110px;height:110px;right:-30px;bottom:-60px}
-.badge{position:absolute;top:12px;left:12px;z-index:2;background:rgba(10,14,34,.72);color:#fff;
-  font-size:.8rem;font-weight:700;border-radius:999px;padding:4px 12px}
-.badge.soon{background:#f5a623;color:#3a2400}
 .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .body h3{margin:0;font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.45rem;line-height:1.25}
 .meta{display:flex;flex-wrap:wrap;gap:6px}
@@ -113,10 +110,6 @@ a.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .play{margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;
   background:var(--ink);color:var(--bg);font-weight:900;font-size:1.02rem;border-radius:14px;padding:13px 16px;min-height:50px}
 @media(prefers-color-scheme:dark){.play{background:#f2f4ff;color:#141b38}}
-.card.soon-card{opacity:.92}
-.card.soon-card .art{filter:saturate(.55)}
-.play.wait{background:var(--bg2);color:var(--muted);border:1.5px dashed var(--line)}
-@media(prefers-color-scheme:dark){.play.wait{background:transparent;color:var(--muted)}}
 
 .empty{display:none;text-align:center;padding:52px 20px;background:var(--panel);border:1px dashed var(--line);border-radius:22px;margin-top:14px}
 .empty.show{display:block}
@@ -138,10 +131,10 @@ footer{margin-top:40px;text-align:center;color:var(--muted);font-size:.88rem;lin
       <rect x="70%" y="8%" width="12" height="12" rx="3" fill="#5b7fe8" transform="rotate(20 800 30)"/>
     </svg>
     <h1>今晚，<span class="hl">玩哪一款？</span></h1>
-    <p class="lead">這裡收藏了 <b>15 款線上多人桌遊</b>，從推理、派對到策略經營都有，其中 <b>13 款可立即遊玩、2 款即將推出</b>。朋友<b>不用註冊帳號</b>，挑好遊戲就能開房同樂。</p>
+    <p class="lead">這裡收藏了 <b>15 款線上多人桌遊</b>，從推理、派對到策略經營都有，<b>15 款全部可立即遊玩</b>。朋友<b>不用註冊帳號</b>，挑好遊戲就能開房同樂。</p>
     <div class="stats">
       <div class="stat"><b>15 款</b><span>遊戲總數</span></div>
-      <div class="stat"><b>13 款</b><span>可立即遊玩</span></div>
+      <div class="stat"><b>15 款</b><span>全部可立即遊玩</span></div>
       <div class="stat"><b>2～12 人</b><span>支援人數</span></div>
       <div class="stat"><b>免註冊</b><span>房間碼加入</span></div>
     </div>
@@ -258,10 +251,10 @@ var GAMES = [
    url:"https://wouldwolf0729.github.io/trio/"},
   {name:"連線疊對疊", min:2, max:4, types:["策略","家庭"], tag:"立體連線", icon:"stack",
    bg:"linear-gradient(135deg,#3346b8,#7a5fd0)", desc:"一層層疊上磚塊，搶先連成三個相同圖案，立體空間感大考驗。",
-   url:null},
+   url:"https://wouldwolf0729.github.io/trixo/"},
   {name:"狼月", min:3, max:6, types:["推理","派對"], tag:"祕密手牌", icon:"wolfmoon",
    bg:"linear-gradient(135deg,#1c2340,#4a3d7a)", desc:"守住祕密手牌，抽打或與中央交換；第三張月亮牌翻開時，狼人獲勝。",
-   url:null}
+   url:"https://wouldwolf0729.github.io/wolfmoon/"}
 ];
 
 var grid = document.getElementById('grid');
@@ -278,20 +271,13 @@ function cardHTML(g){
              '<span class="tag">' + g.tag + '</span>' +
              g.types.map(function(t){ return t === g.tag ? '' : '<span class="tag">' + t + '</span>'; }).join('');
   var inner =
-    '<div class="art" style="background:' + g.bg + '">' +
-      (g.url ? '' : '<span class="badge soon">即將推出</span>') + ICONS[g.icon] +
-    '</div>' +
+    '<div class="art" style="background:' + g.bg + '">' + ICONS[g.icon] + '</div>' +
     '<div class="body"><h3>' + g.name + '</h3>' +
       '<div class="meta">' + tags + '</div>' +
       '<p class="desc">' + g.desc + '</p>' +
-      (g.url
-        ? '<span class="play">▶ 開始遊玩</span>'
-        : '<span class="play wait">即將推出，敬請期待</span>') +
+      '<span class="play">▶ 開始遊玩</span>' +
     '</div>';
-  if (g.url) {
-    return '<a class="card" href="' + g.url + '" target="_blank" rel="noopener" aria-label="開始遊玩' + g.name + '（新分頁開啟）">' + inner + '</a>';
-  }
-  return '<article class="card soon-card" aria-label="' + g.name + '，即將推出">' + inner + '</article>';
+  return '<a class="card" href="' + g.url + '" target="_blank" rel="noopener" aria-label="開始遊玩' + g.name + '（新分頁開啟）">' + inner + '</a>';
 }
 
 function matches(g){
@@ -308,9 +294,7 @@ function matches(g){
 function render(){
   var list = GAMES.filter(matches);
   grid.innerHTML = list.map(cardHTML).join('');
-  var playable = list.filter(function(g){ return g.url; }).length;
-  countEl.innerHTML = '共 <b>' + list.length + '</b> 款' +
-    (list.length !== playable ? '（' + playable + ' 款可立即遊玩）' : '可立即遊玩');
+  countEl.innerHTML = '共 <b>' + list.length + '</b> 款可立即遊玩';
   emptyEl.classList.toggle('show', list.length === 0);
   grid.hidden = list.length === 0;
 }
