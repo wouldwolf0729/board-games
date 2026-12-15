@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>總桌遊網站｜遊戲大廳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#eef2fb; --bg2:#dde7fa; --panel:#ffffff; --ink:#17203a; --muted:#5a6580;
+  --line:#d7deef; --accent:#e8436b; --accent-ink:#fff; --chip:#fff; --chip-on:#17203a; --chip-on-ink:#fff;
+  --shadow:0 10px 28px rgba(35,50,100,.13); --hero-ink:#17203a;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0d1226; --bg2:#141b38; --panel:#1a2142; --ink:#f2f4ff; --muted:#a9b2d4;
+    --line:#2c3560; --accent:#ff5c82; --chip:#1a2142; --chip-on:#f2f4ff; --chip-on-ink:#141b38;
+    --shadow:0 12px 30px rgba(0,0,0,.45); --hero-ink:#f2f4ff;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  background:linear-gradient(180deg,var(--bg2),var(--bg) 340px); color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,input{font:inherit}
+button{min-height:44px;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 56px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:40px 0 8px;overflow:hidden}
+.hero .dots{position:absolute;inset:0;pointer-events:none;opacity:.55}
+.hero h1{
+  font-family:"Noto Serif TC",serif;font-weight:900;letter-spacing:.02em;
+  font-size:clamp(2.1rem,7vw,3.6rem);line-height:1.15;margin:0;color:var(--hero-ink);position:relative;
+}
+.hero h1 .hl{color:var(--accent)}
+.hero p.lead{margin:14px 0 0;font-size:clamp(1rem,3.6vw,1.15rem);line-height:1.7;color:var(--muted);max-width:34em;position:relative}
+.hero p.lead b{color:var(--ink)}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;position:relative}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 16px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:1.35rem;line-height:1.2}
+.stat span{font-size:.82rem;color:var(--muted)}
+
+/* ---------- how to play ---------- */
+.how{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:var(--shadow)}
+.how h2{margin:0 0 12px;font-size:1.05rem;font-weight:900}
+.steps{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+@media(min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{display:flex;gap:12px;align-items:flex-start;line-height:1.6;font-size:.95rem}
+.steps .n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:900;display:grid;place-items:center;margin-top:1px}
+.steps b{display:block}
+.steps span{color:var(--muted)}
+.how .note{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);color:var(--muted);font-size:.9rem;line-height:1.7}
+
+/* ---------- filters ---------- */
+.searchwrap{position:sticky;top:8px;z-index:21;margin-top:26px}
+.filters{margin:2px -16px 0;padding:10px 16px 12px}
+@media(min-width:600px){
+  .searchwrap{top:0;margin:26px -16px 0;padding:14px 16px 4px;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .filters{position:sticky;top:72px;z-index:20;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+}
+.search{display:flex;align-items:center;gap:10px;background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:0 8px 0 18px;box-shadow:var(--shadow)}
+.search:focus-within{border-color:var(--accent)}
+.search svg{flex:0 0 auto}
+.search input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font-size:1.05rem;min-height:50px;outline:none}
+.search input::placeholder{color:var(--muted)}
+.search .clear{border:0;background:none;color:var(--muted);font-size:.9rem;padding:0 10px;display:none}
+.search.has-text .clear{display:block}
+.frow{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.frow .flabel{font-size:.85rem;font-weight:700;color:var(--muted);flex:0 0 auto}
+.chip{border:2px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;
+  padding:6px 16px;font-weight:700;font-size:.95rem;transition:background .15s,color .15s,border-color .15s}
+.chip[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink);border-color:var(--chip-on)}
+.count{margin:18px 2px 0;color:var(--muted);font-size:.92rem}
+.count b{color:var(--ink)}
+
+/* ---------- cards ---------- */
+.grid{display:grid;gap:18px;margin-top:14px;grid-template-columns:1fr}
+@media(min-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{
+  display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:22px;overflow:hidden;box-shadow:var(--shadow);text-decoration:none;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+@media(hover:hover){a.card:hover{transform:translateY(-4px)}}
+a.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.art{position:relative;height:132px;display:grid;place-items:center;overflow:hidden}
+.art svg{width:92px;height:92px;position:relative;z-index:1}
+.art::before,.art::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.22)}
+.art::before{width:150px;height:150px;left:-45px;top:-70px}
+.art::after{width:110px;height:110px;right:-30px;bottom:-60px}
+.badge{position:absolute;top:12px;left:12px;z-index:2;background:rgba(10,14,34,.72);color:#fff;
+  font-size:.8rem;font-weight:700;border-radius:999px;padding:4px 12px}
+.badge.soon{background:#f5a623;color:#3a2400}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h3{margin:0;font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.45rem;line-height:1.25}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.8rem;font-weight:700;border-radius:999px;padding:3px 11px;background:var(--bg2);color:var(--ink);border:1px solid var(--line)}
+.tag.players{background:var(--accent);border-color:var(--accent);color:#fff}
+.desc{margin:0;color:var(--muted);line-height:1.65;font-size:.96rem;flex:1}
+.play{margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--ink);color:var(--bg);font-weight:900;font-size:1.02rem;border-radius:14px;padding:13px 16px;min-height:50px}
+@media(prefers-color-scheme:dark){.play{background:#f2f4ff;color:#141b38}}
+.card.soon-card{opacity:.92}
+.card.soon-card .art{filter:saturate(.55)}
+.play.wait{background:var(--bg2);color:var(--muted);border:1.5px dashed var(--line)}
+@media(prefers-color-scheme:dark){.play.wait{background:transparent;color:var(--muted)}}
+
+.empty{display:none;text-align:center;padding:52px 20px;background:var(--panel);border:1px dashed var(--line);border-radius:22px;margin-top:14px}
+.empty.show{display:block}
+.empty p{margin:0 0 6px;font-size:1.1rem;font-weight:900}
+.empty span{color:var(--muted);line-height:1.7;display:block}
+.empty button{margin-top:16px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:900;padding:10px 26px}
+footer{margin-top:40px;text-align:center;color:var(--muted);font-size:.88rem;line-height:1.8}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <svg class="dots" aria-hidden="true" width="100%" height="100%" preserveAspectRatio="none">
+      <circle cx="88%" cy="18%" r="7" fill="#f5a623"/><circle cx="94%" cy="46%" r="5" fill="#2bb3a3"/>
+      <circle cx="80%" cy="72%" r="6" fill="#e8436b"/><circle cx="97%" cy="82%" r="4" fill="#5b7fe8"/>
+      <rect x="70%" y="8%" width="12" height="12" rx="3" fill="#5b7fe8" transform="rotate(20 800 30)"/>
+    </svg>
+    <h1>今晚，<span class="hl">玩哪一款？</span></h1>
+    <p class="lead">這裡收藏了 <b>15 款線上多人桌遊</b>，從推理、派對到策略經營都有，其中 <b>12 款可立即遊玩、3 款即將推出</b>。朋友<b>不用註冊帳號</b>，挑好遊戲就能開房同樂。</p>
+    <div class="stats">
+      <div class="stat"><b>15 款</b><span>遊戲總數</span></div>
+      <div class="stat"><b>12 款</b><span>可立即遊玩</span></div>
+      <div class="stat"><b>2～12 人</b><span>支援人數</span></div>
+      <div class="stat"><b>免註冊</b><span>房間碼加入</span></div>
+    </div>
+  </header>
+
+  <section class="how" aria-label="怎麼開始玩">
+    <h2>怎麼開始玩？</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><div><b>選一款遊戲</b><span>用下方搜尋或篩選，依人數和類型挑選。</span></div></li>
+      <li><span class="n">2</span><div><b>房主開房</b><span>由一位朋友當房主，點「開始遊玩」建立房間。</span></div></li>
+      <li><span class="n">3</span><div><b>輸入房間碼加入</b><span>其他人打開同一款遊戲，輸入房主給的房間碼即可。</span></div></li>
+    </ol>
+    <p class="note">小提醒：對局期間請房主保持遊戲頁面開啟，不要關閉分頁，大家才連得上喔。</p>
+  </section>
+
+  <div class="searchwrap">
+    <label class="search" id="searchBox">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input id="search" type="search" placeholder="搜尋遊戲名稱，例如：情書" aria-label="搜尋遊戲名稱" autocomplete="off">
+      <button class="clear" id="clearSearch" type="button">清除</button>
+    </label>
+  </div>
+  <div class="filters">
+    <div class="frow" role="group" aria-label="依人數篩選">
+      <span class="flabel">人數</span>
+      <button class="chip" type="button" data-players="all" aria-pressed="true">全部</button>
+      <button class="chip" type="button" data-players="2" aria-pressed="false">2 人</button>
+      <button class="chip" type="button" data-players="3" aria-pressed="false">3 人</button>
+      <button class="chip" type="button" data-players="4" aria-pressed="false">4 人</button>
+      <button class="chip" type="button" data-players="5" aria-pressed="false">5 人</button>
+      <button class="chip" type="button" data-players="6plus" aria-pressed="false">6 人以上</button>
+    </div>
+    <div class="frow" role="group" aria-label="依類型篩選">
+      <span class="flabel">類型</span>
+      <button class="chip" type="button" data-type="all" aria-pressed="true">全部</button>
+      <button class="chip" type="button" data-type="推理" aria-pressed="false">推理</button>
+      <button class="chip" type="button" data-type="派對" aria-pressed="false">派對</button>
+      <button class="chip" type="button" data-type="策略" aria-pressed="false">策略</button>
+      <button class="chip" type="button" data-type="家庭" aria-pressed="false">家庭</button>
+    </div>
+  </div>
+
+  <p class="count" id="count" aria-live="polite"></p>
+
+  <main class="grid" id="grid"></main>
+
+  <div class="empty" id="empty">
+    <p>找不到符合的遊戲</p>
+    <span>換個關鍵字，或放寬人數與類型篩選試試看。</span>
+    <button type="button" id="reset">清除全部篩選</button>
+  </div>
+
+  <footer>點任一張卡片會在新分頁開啟遊戲，回到大廳分頁就能再挑下一款。</footer>
+</div>
+
+<script>
+var ICONS = {
+  music:'<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34" fill="rgba(255,255,255,.18)"/><path d="M62 22v34" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M62 22c7 1 12 5 13 12-4-4-8-6-13-6z" fill="#ffd166"/><ellipse cx="50" cy="60" rx="12" ry="9" fill="#fff" transform="rotate(-18 50 60)"/><circle cx="38" cy="34" r="4" fill="#ffd166"/><circle cx="72" cy="66" r="3.5" fill="#fff"/></svg>',
+  ship:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 14v40" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M54 18l20 26H54z" fill="#fff"/><path d="M46 24L30 44h16z" fill="#ffd166"/><path d="M20 58h60l-8 16H30z" fill="#7a3b1e"/><path d="M14 84c6-6 12-6 18 0s12 6 18 0 12-6 18 0 12 6 18 0" fill="none" stroke="#bfe9ff" stroke-width="5" stroke-linecap="round"/></svg>',
+  orchard:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 88V56" stroke="#7a3b1e" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="38" r="26" fill="#2e9e5b"/><circle cx="32" cy="48" r="15" fill="#37b56a"/><circle cx="68" cy="48" r="15" fill="#37b56a"/><circle cx="40" cy="34" r="6" fill="#ff5c5c"/><circle cx="60" cy="30" r="6" fill="#ffb340"/><circle cx="52" cy="50" r="6" fill="#ff5c5c"/><circle cx="68" cy="46" r="5" fill="#ffd166"/><circle cx="33" cy="50" r="5" fill="#ffb340"/></svg>',
+  monster:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 30l-8-14 16 6zM72 30l8-14-16 6z" fill="#ffd166"/><rect x="24" y="28" width="52" height="50" rx="20" fill="#8b5cf6"/><circle cx="50" cy="50" r="13" fill="#fff"/><circle cx="50" cy="52" r="6.5" fill="#241b3a"/><path d="M36 70c5 5 9 5 14 0s9-5 14 0" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M42 72l3 7 4-6M56 72l3 7 4-6" fill="#fff"/></svg>',
+  city:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="16" y="42" width="22" height="44" rx="3" fill="#ffb340"/><rect x="42" y="24" width="24" height="62" rx="3" fill="#fff"/><rect x="70" y="50" width="18" height="36" rx="3" fill="#ff7a59"/><g fill="#2b3a67"><rect x="48" y="33" width="5" height="6"/><rect x="56" y="33" width="5" height="6"/><rect x="48" y="45" width="5" height="6"/><rect x="56" y="45" width="5" height="6"/><rect x="22" y="51" width="5" height="6"/><rect x="22" y="63" width="5" height="6"/><rect x="76" y="59" width="5" height="6"/></g><path d="M54 24V12" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="54" cy="10" r="4" fill="#ffd166"/></svg>',
+  dial:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 74a40 40 0 0 1 72 0z" fill="#fff"/><path d="M50 74L34 44a34 34 0 0 1 16-8z" fill="#ffd166"/><path d="M50 74l8-38a34 34 0 0 1 15 7z" fill="#ff8fab"/><path d="M50 74l23-31a34 34 0 0 1 9 14z" fill="#7bd3c3"/><path d="M50 74L66 40" stroke="#241b3a" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="74" r="7" fill="#241b3a"/></svg>',
+  boss:'<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="62" rx="36" ry="9" fill="#241b3a"/><path d="M32 62V38a18 14 0 0 1 36 0v24z" fill="#33254f"/><rect x="32" y="52" width="36" height="9" fill="#e8436b"/><circle cx="78" cy="30" r="11" fill="#ffd166"/><text x="78" y="36" text-anchor="middle" font-size="15" font-weight="900" fill="#8a5a00">$</text></svg>',
+  wave:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 70c14-26 30-40 48-40 14 0 24 9 24 20 0 9-7 15-15 15-7 0-12-5-12-11" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M8 86c7-6 14-6 21 0s14 6 21 0 14-6 21 0 14 6 21 0" fill="none" stroke="#bfe9ff" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="24" r="9" fill="#ffd166"/><path d="M62 18l4 8 8 1-6 6 2 9-8-5-8 5 2-9-6-6 8-1z" fill="#fff" opacity=".9"/></svg>',
+  bazaar:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12c4 10 20 14 20 28H30c0-14 16-18 20-28z" fill="#ffd166"/><path d="M50 6v8" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="24" y="44" width="52" height="8" rx="3" fill="#fff"/><path d="M30 52v30M44 52v30M58 52v30M72 52v30" stroke="#fff" stroke-width="6" stroke-linecap="round"/><rect x="20" y="82" width="60" height="6" rx="3" fill="#ffd166"/><path d="M50 58l6 8-6 8-6-8z" fill="#ff5c82"/></svg>',
+  letter:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="28" width="72" height="48" rx="8" fill="#fff"/><path d="M16 34l34 24 34-24" fill="none" stroke="#e8b4c4" stroke-width="5" stroke-linejoin="round"/><path d="M50 72c-9-7-14-12-14-18 0-5 4-8 8-8 3 0 5 2 6 4 1-2 3-4 6-4 4 0 8 3 8 8 0 6-5 11-14 18z" fill="#e8436b"/></svg>',
+  checkers:'<svg viewBox="0 0 100 100" aria-hidden="true"><g><rect x="18" y="18" width="16" height="16" fill="rgba(255,255,255,.85)"/><rect x="50" y="18" width="16" height="16" fill="rgba(255,255,255,.85)"/><rect x="34" y="34" width="16" height="16" fill="rgba(255,255,255,.85)"/><rect x="66" y="34" width="16" height="16" fill="rgba(255,255,255,.85)"/><rect x="18" y="50" width="16" height="16" fill="rgba(255,255,255,.85)"/><rect x="50" y="50" width="16" height="16" fill="rgba(255,255,255,.85)"/><rect x="34" y="66" width="16" height="16" fill="rgba(255,255,255,.85)"/><rect x="66" y="66" width="16" height="16" fill="rgba(255,255,255,.85)"/></g><circle cx="42" cy="42" r="9" fill="#ff5c5c" stroke="#fff" stroke-width="3"/><circle cx="74" cy="26" r="9" fill="#ffb340" stroke="#fff" stroke-width="3"/><circle cx="58" cy="74" r="9" fill="#2bb3a3" stroke="#fff" stroke-width="3"/><path d="M46 36c8-8 16-10 22-8" fill="none" stroke="#241b3a" stroke-width="3.5" stroke-dasharray="2 6" stroke-linecap="round"/></svg>',
+  sunset:'<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="58" r="22" fill="#ffb340"/><path d="M12 82h76" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M26 82V58l14-12 14 12v24z" fill="#3a2b52"/><path d="M22 60l18-16 18 16" fill="none" stroke="#241b3a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="36" y="66" width="8" height="10" fill="#ffd166"/><path d="M66 82V66l10-8 10 8v16z" fill="#4a3866"/><circle cx="82" cy="22" r="3" fill="#fff"/><circle cx="16" cy="30" r="2.5" fill="#fff"/></svg>',
+  trio:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="26" width="34" height="50" rx="7" fill="#ffd166" transform="rotate(-14 31 51)"/><rect x="52" y="26" width="34" height="50" rx="7" fill="#7bd3c3" transform="rotate(14 69 51)"/><rect x="33" y="20" width="34" height="54" rx="7" fill="#fff"/><text x="50" y="58" text-anchor="middle" font-size="30" font-weight="900" fill="#c21847">7</text><circle cx="42" cy="30" r="3" fill="#c21847"/><circle cx="58" cy="64" r="3" fill="#c21847"/></svg>',
+  stack:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="16" y="68" width="68" height="16" rx="4" fill="#fff"/><rect x="24" y="50" width="52" height="16" rx="4" fill="#ffd166"/><rect x="32" y="32" width="36" height="16" rx="4" fill="#ff8fab"/><circle cx="30" cy="76" r="4.5" fill="#2b4acb"/><circle cx="50" cy="76" r="4.5" fill="#2b4acb"/><circle cx="70" cy="76" r="4.5" fill="#2b4acb"/><circle cx="50" cy="58" r="4.5" fill="#8a5a00"/><circle cx="50" cy="40" r="4.5" fill="#7a1f3d"/><path d="M50 14v10M44 20l6 6 6-6" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  wolfmoon:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M68 12a34 34 0 1 0 20 52A40 40 0 0 1 68 12z" fill="#ffd166"/><circle cx="78" cy="20" r="3" fill="#fff"/><circle cx="88" cy="36" r="2.5" fill="#fff"/><path d="M18 86l6-20 8-12 4-10 6 8 10 2-6 7 4 9-8 4 2 12z" fill="#241b3a"/><circle cx="40" cy="52" r="2.6" fill="#ff5c82"/></svg>'
+};
+
+var GAMES = [
+  {name:"笙歌曼", min:5, max:11, types:["推理","派對"], tag:"推理", icon:"music",
+   bg:"linear-gradient(135deg,#5b2a86,#a63d8f)", desc:"調查線索、討論指認真兇。真兇與幫兇就藏在你們之中，誰的話能信？",
+   url:"https://wouldwolf0729.github.io/sheng-ge-man/"},
+  {name:"心靈共感", min:2, max:12, types:["派對"], tag:"派對猜測", icon:"dial",
+   bg:"linear-gradient(135deg,#0e7c86,#2bb3a3)", desc:"出題者給一個線索，隊友轉動指針猜位置——你們的默契有多準？",
+   url:"https://wouldwolf0729.github.io/wavelength/"},
+  {name:"情書", min:2, max:6, types:["推理","派對"], tag:"卡牌推理", icon:"letter",
+   bg:"linear-gradient(135deg,#c21847,#ff7a9e)", desc:"抽牌打牌淘汰對手，把情書送到公主手上。含經典版與 2019 六人版。",
+   url:"https://wouldwolf0729.github.io/love-letter/"},
+  {name:"馬尼拉", min:3, max:5, types:["策略"], tag:"競標航運", icon:"ship",
+   bg:"linear-gradient(135deg,#14508c,#2e9bd6)", desc:"競標船長、派遣工人上船，貨船順利進港就能大賺一筆。",
+   url:"https://wouldwolf0729.github.io/manila/"},
+  {name:"伊斯坦堡", min:2, max:5, types:["策略"], tag:"市集經營", icon:"bazaar",
+   bg:"linear-gradient(135deg,#8a4b12,#d98a2b)", desc:"帶著助手逛遍 16 個地點，收集貨物、買下紅寶石搶先達標。",
+   url:"https://wouldwolf0729.github.io/istanbul/"},
+  {name:"黑幫老大", min:2, max:6, types:["策略"], tag:"搶地盤", icon:"boss",
+   bg:"linear-gradient(135deg,#241b3a,#5a3d99)", desc:"派方塊控制城市，翻開隱藏的金錢與事件卡，誰才是真正的老大？",
+   url:"https://wouldwolf0729.github.io/the-boss/"},
+  {name:"小農巴菲特", min:2, max:6, types:["家庭","策略"], tag:"果園採集", icon:"orchard",
+   bg:"linear-gradient(135deg,#1e7a46,#5cb85c)", desc:"祕密擺放果農搶水果，湊齊指定水果兌換任務卡得分。",
+   url:"https://wouldwolf0729.github.io/farmonopoly/"},
+  {name:"共創城市", min:2, max:4, types:["策略","家庭"], tag:"拼城標記", icon:"city",
+   bg:"linear-gradient(135deg,#2b4acb,#6a8cff)", desc:"一起擴建共享的城市，搶先放下開發標記圈出你的地盤。",
+   url:"https://wouldwolf0729.github.io/multy-city/"},
+  {name:"狂牛衝浪", min:2, max:5, types:["家庭","派對"], tag:"浪高競逐", icon:"wave",
+   bg:"linear-gradient(135deg,#0077b6,#00b4d8)", desc:"出海浪牌改變浪高，避開隱藏障礙，別被大浪打翻下水！",
+   url:"https://wouldwolf0729.github.io/cowabunga/"},
+  {name:"貪吃的怪獸", min:2, max:4, types:["家庭"], tag:"閣樓記憶", icon:"monster",
+   bg:"linear-gradient(135deg,#6d28a8,#b565d8)", desc:"滑動雜物揭露躲藏的怪獸，餵牠點心，還要小心警衛犬出沒。",
+   url:"https://wouldwolf0729.github.io/hungry-attic-monsters/"},
+  {name:"跳跳棋", min:2, max:4, types:["家庭","策略"], tag:"跳吃收集", icon:"checkers",
+   bg:"linear-gradient(135deg,#b3541e,#e8933a)", desc:"跳過棋子收集五種顏色，湊成套裝得分，簡單又上癮。",
+   url:"https://wouldwolf0729.github.io/skippity/"},
+  {name:"福澤家的落日", min:3, max:6, types:["推理"], tag:"推理宣告", icon:"sunset",
+   bg:"linear-gradient(135deg,#7a2e4f,#e07a4f)", desc:"交換手牌、打牌發動效果，再宣告犯人猜兇手——落日餘暉下的福澤家，誰是真兇？",
+   url:"https://wouldwolf0729.github.io/fukuzawa-sunset/"},
+  {name:"回憶三重奏", min:3, max:6, types:["家庭"], tag:"記憶收集", icon:"trio",
+   bg:"linear-gradient(135deg,#0f766e,#38b2a8)", desc:"翻牌收集三張相同數字的三重奏，考驗記憶力與觀察力。",
+   url:null},
+  {name:"連線疊對疊", min:2, max:4, types:["策略","家庭"], tag:"立體連線", icon:"stack",
+   bg:"linear-gradient(135deg,#3346b8,#7a5fd0)", desc:"一層層疊上磚塊，搶先連成三個相同圖案，立體空間感大考驗。",
+   url:null},
+  {name:"狼月", min:3, max:6, types:["推理","派對"], tag:"祕密手牌", icon:"wolfmoon",
+   bg:"linear-gradient(135deg,#1c2340,#4a3d7a)", desc:"守住祕密手牌，抽打或與中央交換；第三張月亮牌翻開時，狼人獲勝。",
+   url:null}
+];
+
+var grid = document.getElementById('grid');
+var countEl = document.getElementById('count');
+var emptyEl = document.getElementById('empty');
+var searchInput = document.getElementById('search');
+var searchBox = document.getElementById('searchBox');
+var state = { q:'', players:'all', type:'all' };
+
+function playersLabel(g){ return g.min + '～' + g.max + ' 人'; }
+
+function cardHTML(g){
+  var tags = '<span class="tag players">' + playersLabel(g) + '</span>' +
+             '<span class="tag">' + g.tag + '</span>' +
+             g.types.map(function(t){ return t === g.tag ? '' : '<span class="tag">' + t + '</span>'; }).join('');
+  var inner =
+    '<div class="art" style="background:' + g.bg + '">' +
+      (g.url ? '' : '<span class="badge soon">即將推出</span>') + ICONS[g.icon] +
+    '</div>' +
+    '<div class="body"><h3>' + g.name + '</h3>' +
+      '<div class="meta">' + tags + '</div>' +
+      '<p class="desc">' + g.desc + '</p>' +
+      (g.url
+        ? '<span class="play">▶ 開始遊玩</span>'
+        : '<span class="play wait">即將推出，敬請期待</span>') +
+    '</div>';
+  if (g.url) {
+    return '<a class="card" href="' + g.url + '" target="_blank" rel="noopener" aria-label="開始遊玩' + g.name + '（新分頁開啟）">' + inner + '</a>';
+  }
+  return '<article class="card soon-card" aria-label="' + g.name + '，即將推出">' + inner + '</article>';
+}
+
+function matches(g){
+  if (state.q && g.name.toLowerCase().indexOf(state.q) === -1 &&
+      g.tag.indexOf(state.q) === -1 && g.desc.indexOf(state.q) === -1) return false;
+  if (state.players !== 'all') {
+    if (state.players === '6plus') { if (g.max < 6) return false; }
+    else { var n = parseInt(state.players, 10); if (n < g.min || n > g.max) return false; }
+  }
+  if (state.type !== 'all' && g.types.indexOf(state.type) === -1) return false;
+  return true;
+}
+
+function render(){
+  var list = GAMES.filter(matches);
+  grid.innerHTML = list.map(cardHTML).join('');
+  var playable = list.filter(function(g){ return g.url; }).length;
+  countEl.innerHTML = '共 <b>' + list.length + '</b> 款' +
+    (list.length !== playable ? '（' + playable + ' 款可立即遊玩）' : '可立即遊玩');
+  emptyEl.classList.toggle('show', list.length === 0);
+  grid.hidden = list.length === 0;
+}
+
+function bindChips(attr, key){
+  var chips = document.querySelectorAll('[data-' + attr + ']');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      state[key] = chip.getAttribute('data-' + attr);
+      render();
+    });
+  });
+}
+bindChips('players', 'players');
+bindChips('type', 'type');
+
+searchInput.addEventListener('input', function(){
+  state.q = searchInput.value.trim().toLowerCase();
+  searchBox.classList.toggle('has-text', searchInput.value.length > 0);
+  render();
+});
+document.getElementById('clearSearch').addEventListener('click', function(){
+  searchInput.value = ''; state.q = '';
+  searchBox.classList.remove('has-text');
+  render(); searchInput.focus();
+});
+document.getElementById('reset').addEventListener('click', function(){
+  state = { q:'', players:'all', type:'all' };
+  searchInput.value = ''; searchBox.classList.remove('has-text');
+  document.querySelectorAll('.chip').forEach(function(c){
+    var v = c.getAttribute('data-players') || c.getAttribute('data-type');
+    c.setAttribute('aria-pressed', v === 'all' ? 'true' : 'false');
+  });
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
