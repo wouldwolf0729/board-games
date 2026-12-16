@@ -131,10 +131,10 @@ footer{margin-top:40px;text-align:center;color:var(--muted);font-size:.88rem;lin
       <rect x="70%" y="8%" width="12" height="12" rx="3" fill="#5b7fe8" transform="rotate(20 800 30)"/>
     </svg>
     <h1>今晚，<span class="hl">玩哪一款？</span></h1>
-    <p class="lead">這裡收藏了 <b>15 款線上多人桌遊</b>，從推理、派對到策略經營都有，<b>15 款全部可立即遊玩</b>。朋友<b>不用註冊帳號</b>，挑好遊戲就能開房同樂。</p>
+    <p class="lead">這裡收藏了 <b>16 款線上多人桌遊</b>，從推理、派對到策略經營都有，<b>16 款全部可立即遊玩</b>。朋友<b>不用註冊帳號</b>，挑好遊戲就能開房同樂。</p>
     <div class="stats">
-      <div class="stat"><b>15 款</b><span>遊戲總數</span></div>
-      <div class="stat"><b>15 款</b><span>全部可立即遊玩</span></div>
+      <div class="stat"><b>16 款</b><span>遊戲總數</span></div>
+      <div class="stat"><b>16 款</b><span>全部可立即遊玩</span></div>
       <div class="stat"><b>2～12 人</b><span>支援人數</span></div>
       <div class="stat"><b>免註冊</b><span>房間碼加入</span></div>
     </div>
@@ -206,7 +206,8 @@ var ICONS = {
   sunset:'<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="58" r="22" fill="#ffb340"/><path d="M12 82h76" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M26 82V58l14-12 14 12v24z" fill="#3a2b52"/><path d="M22 60l18-16 18 16" fill="none" stroke="#241b3a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="36" y="66" width="8" height="10" fill="#ffd166"/><path d="M66 82V66l10-8 10 8v16z" fill="#4a3866"/><circle cx="82" cy="22" r="3" fill="#fff"/><circle cx="16" cy="30" r="2.5" fill="#fff"/></svg>',
   trio:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="26" width="34" height="50" rx="7" fill="#ffd166" transform="rotate(-14 31 51)"/><rect x="52" y="26" width="34" height="50" rx="7" fill="#7bd3c3" transform="rotate(14 69 51)"/><rect x="33" y="20" width="34" height="54" rx="7" fill="#fff"/><text x="50" y="58" text-anchor="middle" font-size="30" font-weight="900" fill="#c21847">7</text><circle cx="42" cy="30" r="3" fill="#c21847"/><circle cx="58" cy="64" r="3" fill="#c21847"/></svg>',
   stack:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="16" y="68" width="68" height="16" rx="4" fill="#fff"/><rect x="24" y="50" width="52" height="16" rx="4" fill="#ffd166"/><rect x="32" y="32" width="36" height="16" rx="4" fill="#ff8fab"/><circle cx="30" cy="76" r="4.5" fill="#2b4acb"/><circle cx="50" cy="76" r="4.5" fill="#2b4acb"/><circle cx="70" cy="76" r="4.5" fill="#2b4acb"/><circle cx="50" cy="58" r="4.5" fill="#8a5a00"/><circle cx="50" cy="40" r="4.5" fill="#7a1f3d"/><path d="M50 14v10M44 20l6 6 6-6" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  wolfmoon:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M68 12a34 34 0 1 0 20 52A40 40 0 0 1 68 12z" fill="#ffd166"/><circle cx="78" cy="20" r="3" fill="#fff"/><circle cx="88" cy="36" r="2.5" fill="#fff"/><path d="M18 86l6-20 8-12 4-10 6 8 10 2-6 7 4 9-8 4 2 12z" fill="#241b3a"/><circle cx="40" cy="52" r="2.6" fill="#ff5c82"/></svg>'
+  wolfmoon:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M68 12a34 34 0 1 0 20 52A40 40 0 0 1 68 12z" fill="#ffd166"/><circle cx="78" cy="20" r="3" fill="#fff"/><circle cx="88" cy="36" r="2.5" fill="#fff"/><path d="M18 86l6-20 8-12 4-10 6 8 10 2-6 7 4 9-8 4 2 12z" fill="#241b3a"/><circle cx="40" cy="52" r="2.6" fill="#ff5c82"/></svg>',
+  poker:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="18" y="16" width="36" height="52" rx="6" fill="#fff" transform="rotate(-12 36 42)"/><rect x="46" y="16" width="36" height="52" rx="6" fill="#fff" transform="rotate(12 64 42)"/><text x="33" y="38" font-size="20" font-weight="900" fill="#c21847" transform="rotate(-12 33 38)">A</text><path d="M64 30c5 7 9 11 9 16a9 9 0 1 1-18 0c0-5 4-9 9-16z" fill="#241b3a" transform="rotate(12 64 42)"/><circle cx="50" cy="76" r="15" fill="#e8436b" stroke="#fff" stroke-width="4" stroke-dasharray="7 6"/><circle cx="50" cy="76" r="7.5" fill="#ffd166"/></svg>'
 };
 
 var GAMES = [
@@ -254,7 +255,10 @@ var GAMES = [
    url:"https://wouldwolf0729.github.io/trixo/"},
   {name:"狼月", min:3, max:6, types:["推理","派對"], tag:"祕密手牌", icon:"wolfmoon",
    bg:"linear-gradient(135deg,#1c2340,#4a3d7a)", desc:"守住祕密手牌，抽打或與中央交換；第三張月亮牌翻開時，狼人獲勝。",
-   url:"https://wouldwolf0729.github.io/wolfmoon/"}
+   url:"https://wouldwolf0729.github.io/wolfmoon/"},
+  {name:"我梭了算", min:5, max:5, types:["派對","策略"], tag:"撲克下注", icon:"poker",
+   bg:"linear-gradient(135deg,#0b5d3b,#c21847)", desc:"五人固定牌局，撲克下注加上角色技能攪局，五局結束籌碼最多的人獲勝——敢不敢梭哈？",
+   url:"https://wouldwolf0729.github.io/wo-suo-liao-suan/"}
 ];
 
 var grid = document.getElementById('grid');
@@ -264,7 +268,7 @@ var searchInput = document.getElementById('search');
 var searchBox = document.getElementById('searchBox');
 var state = { q:'', players:'all', type:'all' };
 
-function playersLabel(g){ return g.min + '～' + g.max + ' 人'; }
+function playersLabel(g){ return g.min === g.max ? g.min + ' 人' : g.min + '～' + g.max + ' 人'; }
 
 function cardHTML(g){
   var tags = '<span class="tag players">' + playersLabel(g) + '</span>' +
