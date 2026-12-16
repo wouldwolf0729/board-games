@@ -131,10 +131,10 @@ footer{margin-top:40px;text-align:center;color:var(--muted);font-size:.88rem;lin
       <rect x="70%" y="8%" width="12" height="12" rx="3" fill="#5b7fe8" transform="rotate(20 800 30)"/>
     </svg>
     <h1>今晚，<span class="hl">玩哪一款？</span></h1>
-    <p class="lead">這裡收藏了 <b>16 款線上多人桌遊</b>，從推理、派對到策略經營都有，<b>16 款全部可立即遊玩</b>。朋友<b>不用註冊帳號</b>，挑好遊戲就能開房同樂。</p>
+    <p class="lead">這裡收藏了 <b>17 款線上多人桌遊</b>，從推理、派對到策略經營都有，<b>17 款全部可立即遊玩</b>。朋友<b>不用註冊帳號</b>，挑好遊戲就能開房同樂。</p>
     <div class="stats">
-      <div class="stat"><b>16 款</b><span>遊戲總數</span></div>
-      <div class="stat"><b>16 款</b><span>全部可立即遊玩</span></div>
+      <div class="stat"><b>17 款</b><span>遊戲總數</span></div>
+      <div class="stat"><b>17 款</b><span>全部可立即遊玩</span></div>
       <div class="stat"><b>2～12 人</b><span>支援人數</span></div>
       <div class="stat"><b>免註冊</b><span>房間碼加入</span></div>
     </div>
@@ -207,6 +207,7 @@ var ICONS = {
   trio:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="26" width="34" height="50" rx="7" fill="#ffd166" transform="rotate(-14 31 51)"/><rect x="52" y="26" width="34" height="50" rx="7" fill="#7bd3c3" transform="rotate(14 69 51)"/><rect x="33" y="20" width="34" height="54" rx="7" fill="#fff"/><text x="50" y="58" text-anchor="middle" font-size="30" font-weight="900" fill="#c21847">7</text><circle cx="42" cy="30" r="3" fill="#c21847"/><circle cx="58" cy="64" r="3" fill="#c21847"/></svg>',
   stack:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="16" y="68" width="68" height="16" rx="4" fill="#fff"/><rect x="24" y="50" width="52" height="16" rx="4" fill="#ffd166"/><rect x="32" y="32" width="36" height="16" rx="4" fill="#ff8fab"/><circle cx="30" cy="76" r="4.5" fill="#2b4acb"/><circle cx="50" cy="76" r="4.5" fill="#2b4acb"/><circle cx="70" cy="76" r="4.5" fill="#2b4acb"/><circle cx="50" cy="58" r="4.5" fill="#8a5a00"/><circle cx="50" cy="40" r="4.5" fill="#7a1f3d"/><path d="M50 14v10M44 20l6 6 6-6" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   wolfmoon:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M68 12a34 34 0 1 0 20 52A40 40 0 0 1 68 12z" fill="#ffd166"/><circle cx="78" cy="20" r="3" fill="#fff"/><circle cx="88" cy="36" r="2.5" fill="#fff"/><path d="M18 86l6-20 8-12 4-10 6 8 10 2-6 7 4 9-8 4 2 12z" fill="#241b3a"/><circle cx="40" cy="52" r="2.6" fill="#ff5c82"/></svg>',
+  crow:'<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="76" cy="24" r="14" fill="#ffd166"/><path d="M20 78c2-18 12-34 28-42l14-8-4 10c8 2 14 8 16 16l14 4-13 6c1 8-3 15-10 19l4 9-12-6c-8 4-18 5-27 2l-14 6 6-11c-2-1-2-3-2-5z" fill="#17141f"/><path d="M34 58c8-6 18-7 26-2-6 8-16 11-26 8z" fill="#3a3552"/><circle cx="60" cy="36" r="3.2" fill="#ff5c82"/><path d="M70 30l16-3-12 9z" fill="#ffb340"/><path d="M14 88h72" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M28 88l4-8M44 88l3-8" stroke="#17141f" stroke-width="4" stroke-linecap="round"/></svg>',
   poker:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="18" y="16" width="36" height="52" rx="6" fill="#fff" transform="rotate(-12 36 42)"/><rect x="46" y="16" width="36" height="52" rx="6" fill="#fff" transform="rotate(12 64 42)"/><text x="33" y="38" font-size="20" font-weight="900" fill="#c21847" transform="rotate(-12 33 38)">A</text><path d="M64 30c5 7 9 11 9 16a9 9 0 1 1-18 0c0-5 4-9 9-16z" fill="#241b3a" transform="rotate(12 64 42)"/><circle cx="50" cy="76" r="15" fill="#e8436b" stroke="#fff" stroke-width="4" stroke-dasharray="7 6"/><circle cx="50" cy="76" r="7.5" fill="#ffd166"/></svg>'
 };
 
@@ -258,7 +259,10 @@ var GAMES = [
    url:"https://wouldwolf0729.github.io/wolfmoon/"},
   {name:"我梭了算", min:5, max:5, types:["派對","策略"], tag:"撲克下注", icon:"poker",
    bg:"linear-gradient(135deg,#0b5d3b,#c21847)", desc:"五人固定牌局，撲克下注加上角色技能攪局，五局結束籌碼最多的人獲勝——敢不敢梭哈？",
-   url:"https://wouldwolf0729.github.io/wo-suo-liao-suan/"}
+   url:"https://wouldwolf0729.github.io/wo-suo-liao-suan/"},
+  {name:"三千世界鴉殺盡", min:2, max:4, types:["策略","派對"], tag:"淘汰撲殺", icon:"crow",
+   bg:"linear-gradient(135deg,#17141f,#6d1f3c)", desc:"打出道具撲殺或轉移群鳥，時辰推進、門檻降低——最後存活者勝。",
+   url:"https://wouldwolf0729.github.io/crows-overkill/"}
 ];
 
 var grid = document.getElementById('grid');
