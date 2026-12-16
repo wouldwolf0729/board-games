@@ -1,27 +1,34 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<script>
+/* 先套用上次選的主題，避免開啟時先閃一下另一種顏色；沒選過預設淺色 */
+(function(){
+  var t = 'light';
+  try { if (localStorage.getItem('board-games-theme') === 'dark') t = 'dark'; } catch(e){}
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
 <link rel="icon" href="data:,">
 <title>桌遊網站</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <style>
-:root{
-  color-scheme:light dark;
+:root,:root[data-theme="light"]{
+  color-scheme:light;
   --bg:#eef2fb; --bg2:#dde7fa; --panel:#ffffff; --ink:#17203a; --muted:#5a6580;
   --line:#d7deef; --accent:#e8436b; --accent-ink:#fff; --chip:#fff; --chip-on:#17203a; --chip-on-ink:#fff;
   --shadow:0 10px 28px rgba(35,50,100,.13); --hero-ink:#17203a;
 }
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#0d1226; --bg2:#141b38; --panel:#1a2142; --ink:#f2f4ff; --muted:#a9b2d4;
-    --line:#2c3560; --accent:#ff5c82; --chip:#1a2142; --chip-on:#f2f4ff; --chip-on-ink:#141b38;
-    --shadow:0 12px 30px rgba(0,0,0,.45); --hero-ink:#f2f4ff;
-  }
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0d1226; --bg2:#141b38; --panel:#1a2142; --ink:#f2f4ff; --muted:#a9b2d4;
+  --line:#2c3560; --accent:#ff5c82; --chip:#1a2142; --chip-on:#f2f4ff; --chip-on-ink:#141b38;
+  --shadow:0 12px 30px rgba(0,0,0,.45); --hero-ink:#f2f4ff;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -35,8 +42,20 @@ button{min-height:44px;cursor:pointer}
 a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px 56px}
 
+/* ---------- theme toggle (top right) ---------- */
+.topbar{display:flex;justify-content:flex-end;padding-top:14px;position:relative;z-index:2}
+.theme-toggle{display:inline-flex;gap:2px;background:var(--panel);border:1px solid var(--line);
+  border-radius:999px;padding:3px;box-shadow:var(--shadow)}
+.theme-toggle button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--muted);
+  border-radius:999px;padding:6px 14px;min-height:38px;font-weight:700;font-size:.9rem;line-height:1;
+  transition:background .15s,color .15s}
+.theme-toggle button svg{flex:0 0 auto}
+.theme-toggle button[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink)}
+.theme-toggle button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+body,.stat,.how,.search,.chip,.card,.theme-toggle{transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+
 /* ---------- hero ---------- */
-.hero{position:relative;padding:40px 0 8px;overflow:hidden}
+.hero{position:relative;padding:22px 0 8px;overflow:hidden}
 .hero .dots{position:absolute;inset:0;pointer-events:none;opacity:.55}
 .hero h1{
   font-family:"Noto Serif TC",serif;font-weight:900;letter-spacing:.02em;
@@ -109,7 +128,7 @@ a.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .desc{margin:0;color:var(--muted);line-height:1.65;font-size:.96rem;flex:1}
 .play{margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;
   background:var(--ink);color:var(--bg);font-weight:900;font-size:1.02rem;border-radius:14px;padding:13px 16px;min-height:50px}
-@media(prefers-color-scheme:dark){.play{background:#f2f4ff;color:#141b38}}
+:root[data-theme="dark"] .play{background:#f2f4ff;color:#141b38}
 
 .empty{display:none;text-align:center;padding:52px 20px;background:var(--panel);border:1px dashed var(--line);border-radius:22px;margin-top:14px}
 .empty.show{display:block}
@@ -118,11 +137,24 @@ a.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .empty button{margin-top:16px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:900;padding:10px 26px}
 footer{margin-top:40px;text-align:center;color:var(--muted);font-size:.88rem;line-height:1.8}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.card{transition:none}}
+@media(prefers-reduced-motion:reduce){.card,body,.stat,.how,.search,.chip,.theme-toggle,.theme-toggle button{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
+
+  <div class="topbar">
+    <div class="theme-toggle" role="group" aria-label="主題切換">
+      <button type="button" id="themeLight" aria-pressed="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/></svg>
+        淺色主題
+      </button>
+      <button type="button" id="themeDark" aria-pressed="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+        深色主題
+      </button>
+    </div>
+  </div>
 
   <header class="hero">
     <svg class="dots" aria-hidden="true" width="100%" height="100%" preserveAspectRatio="none">
@@ -191,6 +223,21 @@ footer{margin-top:40px;text-align:center;color:var(--muted);font-size:.88rem;lin
 </div>
 
 <script>
+/* ---------- 淺色／深色主題切換（記住選擇，下次開啟沿用） ---------- */
+(function(){
+  var lightBtn = document.getElementById('themeLight');
+  var darkBtn = document.getElementById('themeDark');
+  function apply(theme, save){
+    document.documentElement.setAttribute('data-theme', theme);
+    lightBtn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+    darkBtn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    if (save) { try { localStorage.setItem('board-games-theme', theme); } catch(e){} }
+  }
+  apply(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+  lightBtn.addEventListener('click', function(){ apply('light', true); });
+  darkBtn.addEventListener('click', function(){ apply('dark', true); });
+})();
+
 var ICONS = {
   music:'<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34" fill="rgba(255,255,255,.18)"/><path d="M62 22v34" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M62 22c7 1 12 5 13 12-4-4-8-6-13-6z" fill="#ffd166"/><ellipse cx="50" cy="60" rx="12" ry="9" fill="#fff" transform="rotate(-18 50 60)"/><circle cx="38" cy="34" r="4" fill="#ffd166"/><circle cx="72" cy="66" r="3.5" fill="#fff"/></svg>',
   ship:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 14v40" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M54 18l20 26H54z" fill="#fff"/><path d="M46 24L30 44h16z" fill="#ffd166"/><path d="M20 58h60l-8 16H30z" fill="#7a3b1e"/><path d="M14 84c6-6 12-6 18 0s12 6 18 0 12-6 18 0 12 6 18 0" fill="none" stroke="#bfe9ff" stroke-width="5" stroke-linecap="round"/></svg>',
