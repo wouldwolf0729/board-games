@@ -8,7 +8,7 @@
 /* 先套用上次選的主題，避免開啟時先閃一下另一種顏色；沒選過預設淺色 */
 (function(){
   var t = 'light';
-  try { if (localStorage.getItem('board-games-theme') === 'dark') t = 'dark'; } catch(e){}
+  try { if (localStorage.getItem('bg-theme') === 'dark') t = 'dark'; } catch(e){}
   document.documentElement.setAttribute('data-theme', t);
 })();
 </script>
@@ -179,7 +179,7 @@ footer{margin-top:40px;text-align:center;color:var(--muted);font-size:.88rem;lin
       <li><span class="n">2</span><div><b>房主開房</b><span>由一位朋友當房主，點「開始遊玩」建立房間。</span></div></li>
       <li><span class="n">3</span><div><b>輸入房間碼加入</b><span>其他人打開同一款遊戲，輸入房主給的房間碼即可。</span></div></li>
     </ol>
-    <p class="note">小提醒：對局期間請房主保持遊戲頁面開啟，不要關閉分頁，大家才連得上喔。</p>
+    <p class="note">小提醒：對局期間請房主保持遊戲頁面開啟，不要關閉分頁，大家才連得上喔。總站選淺色或深色主題，點進去的遊戲會沿用同一個主題。</p>
   </section>
 
   <div class="searchwrap">
@@ -223,7 +223,7 @@ footer{margin-top:40px;text-align:center;color:var(--muted);font-size:.88rem;lin
 </div>
 
 <script>
-/* ---------- 淺色／深色主題切換（記住選擇，下次開啟沿用） ---------- */
+/* ---------- 淺色／深色主題切換（存 bg-theme 與各遊戲共用；遊戲連結帶 ?theme= 同步） ---------- */
 (function(){
   var lightBtn = document.getElementById('themeLight');
   var darkBtn = document.getElementById('themeDark');
@@ -231,7 +231,14 @@ footer{margin-top:40px;text-align:center;color:var(--muted);font-size:.88rem;lin
     document.documentElement.setAttribute('data-theme', theme);
     lightBtn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
     darkBtn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-    if (save) { try { localStorage.setItem('board-games-theme', theme); } catch(e){} }
+    if (save) { try { localStorage.setItem('bg-theme', theme); } catch(e){} }
+    /* 已顯示的遊戲卡片連結即時改成目前主題，點進去就是同一個主題 */
+    document.querySelectorAll('a.card').forEach(function(a){
+      var href = a.getAttribute('href') || '';
+      a.setAttribute('href', /[?&]theme=(light|dark)/.test(href)
+        ? href.replace(/([?&])theme=(light|dark)/, '$1theme=' + theme)
+        : href + (href.indexOf('?') === -1 ? '?' : '&') + 'theme=' + theme);
+    });
   }
   apply(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
   lightBtn.addEventListener('click', function(){ apply('light', true); });
@@ -360,7 +367,8 @@ function cardHTML(g){
       '<p class="desc">' + g.desc + '</p>' +
       '<span class="play">▶ 開始遊玩</span>' +
     '</div>';
-  return '<a class="card" href="' + g.url + '" target="_blank" rel="noopener" aria-label="開始遊玩' + g.name + '（新分頁開啟）">' + inner + '</a>';
+  var theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  return '<a class="card" href="' + g.url + '?theme=' + theme + '" target="_blank" rel="noopener" aria-label="開始遊玩' + g.name + '（新分頁開啟）">' + inner + '</a>';
 }
 
 function matches(g){
