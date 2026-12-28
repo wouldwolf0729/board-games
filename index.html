@@ -433,5 +433,47 @@ document.getElementById('reset').addEventListener('click', function(){
 
 render();
 </script>
+<style>
+/* cover-v2-20261228 hub */
+.hero{padding:18px 0 2px}.hero .dots{display:none}
+.hero h1{font-size:clamp(2rem,8vw,3rem)}
+.stats{display:none}.how{display:none}
+.grid{grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{border-radius:18px}
+.art{height:auto;aspect-ratio:4/3.4}
+.art svg{width:66%;height:66%}
+.body{padding:12px 14px 14px;gap:7px}
+.body h3{font-size:1.18rem}
+.play{display:none}
+.desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.88rem}
+@media(max-width:640px){.desc{display:none}.body h3{font-size:1.05rem}.tag{font-size:.72rem;padding:2px 8px}.wrap{padding:0 12px 48px}.chip{padding:6px 13px}}
+.frow[aria-label="依類型篩選"]{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.frow[aria-label="依類型篩選"]::-webkit-scrollbar{display:none}
+.frow .chip{flex:0 0 auto}
+</style>
+<script>/* cover-v2-20261228 hub */
+(function(){
+var CATS={"笙歌曼": ["聚會", "推理"], "心靈共感": ["聚會", "合作"], "情書": ["聚會", "推理", "卡牌"], "馬尼拉": ["策略"], "伊斯坦堡": ["策略"], "黑幫老大": ["策略"], "小農巴菲特": ["家庭", "策略"], "共創城市": ["策略", "家庭"], "狂牛衝浪": ["聚會", "家庭", "卡牌"], "貪吃的怪獸": ["家庭"], "跳跳棋": ["家庭", "策略"], "福澤家的落日": ["推理"], "回憶三重奏": ["家庭", "卡牌"], "連線疊對疊": ["策略", "家庭"], "狼月": ["聚會", "推理", "卡牌"], "我梭了算": ["聚會", "卡牌", "策略"], "三千世界鴉殺盡": ["策略", "卡牌", "聚會"], "SCOUT": ["家庭", "策略", "卡牌"], "璀璨寶石": ["策略", "家庭"], "古董局中局": ["聚會", "推理"], "密弒派對": ["聚會", "推理"], "陛下": ["策略", "家庭"], "推倒提基": ["家庭", "聚會"], "石器時代 兒童版": ["家庭"], "元素棋": ["策略"], "嘿 我的魚": ["策略", "家庭"]};
+GAMES.forEach(function(g){ if(CATS[g.name]) g.types=CATS[g.name].slice(); });
+var h1=document.querySelector('.hero h1'); if(h1) h1.textContent='桌遊網站';
+var lead=document.querySelector('.hero p.lead');
+if(lead) lead.innerHTML='挑選一款桌遊：共 <b>26 款</b>線上多人桌遊，朋友<b>不用註冊帳號</b>，點卡片開房、輸入房間碼就能一起玩。';
+var row=document.querySelector('.frow[aria-label="依類型篩選"]');
+if(row){
+  var cats=['全部','聚會','推理','卡牌','策略','合作','家庭'];
+  row.innerHTML='<span class="flabel">分類</span>'+cats.map(function(c,i){
+    return '<button class="chip" type="button" data-type="'+(i===0?'all':c)+'" aria-pressed="'+(i===0?'true':'false')+'">'+c+'</button>';
+  }).join('');
+  var chips=row.querySelectorAll('[data-type]');
+  chips.forEach(function(chip){ chip.addEventListener('click',function(){
+    chips.forEach(function(c){c.setAttribute('aria-pressed',c===chip?'true':'false');});
+    state.type=chip.getAttribute('data-type'); render();
+  });});
+}
+render();
+})();
+</script>
 </body>
 </html>
